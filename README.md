@@ -9,7 +9,6 @@ Standalone **GSRTC Casual Contract (CC) Charge Calculator** (effective from **01
 To host this app directly on GitHub Pages, include these files in your repository root:
 
 - `index.html` (complete standalone calculator)
-- `.nojekyll` (ensures static files and asset folders are served as-is)
 - `src/assets/images/surat_gsrtc_city_bus_1798278569685.jpg` (Surat City GSRTC Bus banner image)
 
 ## How to Publish on GitHub Pages
