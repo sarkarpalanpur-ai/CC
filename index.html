@@ -1,0 +1,2981 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSRTC Casual Contract (CC) Charge Calculator</title>
+    <meta
+      name="description"
+      content="GSRTC Casual Contract (CC) Charge Calculator effective from 01-01-2027 with exact 9-bus rate chart, GST, extra deposit, direct A4 PDF download, and Surat City GSRTC Bus theme."
+    />
+    <meta property="og:title" content="GSRTC Casual Contract (CC) Charge Calculator" />
+    <meta
+      property="og:description"
+      content="Calculate GSRTC Casual Contract bus charges for Individual and Organization bookings with direct A4 PDF download and print layout."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0a2d5a;
+        --navy-mid: #124584;
+        --blue-accent: #1a63b3;
+        --gold-rule: #f0b429;
+        --yellow: #fff699;
+        --yellow-strong: #ffed5c;
+        --yellow-border: #d9b800;
+        --yellow-note-bg: #fff9db;
+        --yellow-note-ink: #7c4d00;
+        --peach: #fdf1e3;
+        --ice: #e3effc;
+        --ice-border: #9fc2e6;
+        --sage: #ecf6ee;
+        --emerald: #13733b;
+        --emerald-soft: #d7f2c9;
+        --red-text: #b91c1c;
+        --border: #c3d3e4;
+        --border-strong: #8fa9c7;
+        --ink: #0f1d2e;
+        --ink-secondary: #3b4f66;
+        --ink-muted: #5c7088;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        line-height: 1.3;
+        color: var(--ink);
+        background: linear-gradient(180deg, #dce6f3 0%, #edf2f8 40%, #e5ecf4 100%);
+        min-height: 100vh;
+        padding: 12px 10px 28px;
+      }
+
+      .gu {
+        font-family: "Noto Sans Gujarati", var(--font-sans);
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--blue-accent);
+        outline-offset: 2px;
+      }
+
+      .page-wrap {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* ===== MAIN CALCULATOR CARD ===== */
+      .sheet {
+        background: #ffffff;
+        border: 1px solid #b4c6dc;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 12px 34px rgba(10, 45, 90, 0.14), 0 2px 6px rgba(10, 45, 90, 0.06);
+        overflow: hidden;
+      }
+
+      .sheet-title-bar {
+        background: linear-gradient(135deg, #08264c 0%, #10427f 62%, #185aa5 100%);
+        color: #ffffff;
+        text-align: center;
+        padding: 11px 16px;
+        border-bottom: 3px solid var(--gold-rule);
+      }
+
+      .sheet-title-main {
+        margin: 0;
+        font-size: clamp(1.06rem, 2.2vw, 1.44rem);
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+      }
+
+      .sheet-title-sub {
+        margin: 2px 0 0;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #d6e7fa;
+      }
+
+      .sheet-note-bar {
+        background: var(--yellow-note-bg);
+        color: var(--yellow-note-ink);
+        text-align: center;
+        padding: 5px 12px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border-bottom: 1px solid #e7d18c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .note-swatch {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border-radius: 3px;
+        background: var(--yellow);
+        border: 1px solid var(--yellow-border);
+        vertical-align: middle;
+      }
+
+      .sheet-body {
+        padding: 12px 14px 12px;
+        background: #ffffff;
+      }
+
+      .sheet-grid {
+        display: grid;
+        grid-template-columns: 1.38fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .col-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* Refined Rounded Table Groups */
+      .tbl-wrap {
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .calc-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .calc-tbl td {
+        border-bottom: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        padding: 0;
+        vertical-align: middle;
+        height: 29px;
+      }
+
+      .calc-tbl tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .calc-tbl td:last-child {
+        border-right: 0;
+      }
+
+      .calc-tbl td.lbl {
+        background: var(--peach);
+        color: #162335;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .calc-tbl.left-top td.lbl,
+      .calc-tbl.left-res td.lbl {
+        width: 59%;
+      }
+
+      .calc-tbl.left-top td.cell,
+      .calc-tbl.left-res td.cell {
+        width: 41%;
+      }
+
+      .calc-tbl.right-tbl td.lbl {
+        width: 66%;
+      }
+
+      .calc-tbl.right-tbl td.cell {
+        width: 34%;
+      }
+
+      .calc-tbl td.cell-yellow {
+        background: var(--yellow);
+      }
+
+      .calc-tbl td.cell-blue {
+        background: var(--ice);
+      }
+
+      .calc-tbl td.cell-sage {
+        background: var(--sage);
+      }
+
+      /* Inputs & Selects */
+      .cell-input,
+      .cell-select {
+        width: 100%;
+        height: 100%;
+        min-height: 28px;
+        border: 0;
+        background: transparent;
+        color: #0f172a;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        margin: 0;
+        display: block;
+        transition: background-color 0.14s ease;
+      }
+
+      .cell-input:hover,
+      .cell-select:hover {
+        background: rgba(255, 255, 255, 0.38);
+      }
+
+      .cell-input:focus,
+      .cell-select:focus {
+        background: var(--yellow-strong);
+        outline: 2px solid var(--blue-accent);
+        outline-offset: -2px;
+      }
+
+      .cell-blue .cell-input:focus {
+        background: #d3e6fb;
+      }
+
+      .cell-input.num-right {
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cell-input.num-center {
+        text-align: center;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cell-input[type="date"],
+      .cell-input[type="time"] {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        text-align: center;
+        padding: 2px 4px;
+      }
+
+      .cell-select {
+        cursor: pointer;
+        padding-right: 4px;
+      }
+
+      .cell-select.concession-sel {
+        font-size: 0.76rem;
+      }
+
+      .concession-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .concession-custom {
+        width: 52px;
+        flex-shrink: 0;
+        border-left: 1px solid var(--border) !important;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        display: none;
+      }
+
+      .concession-custom.is-shown {
+        display: block;
+      }
+
+      .cell-val {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        min-height: 28px;
+        padding: 3px 9px;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #0f172a;
+        white-space: nowrap;
+      }
+
+      .cell-val.is-bold {
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .calc-tbl tr.row-strong td.lbl {
+        background: #f5e6d6;
+        color: var(--navy);
+        font-weight: 800;
+      }
+
+      .calc-tbl tr.row-total td {
+        background: var(--emerald-soft);
+        border-top: 1.5px solid #6ab55b;
+        border-bottom: 1.5px solid #6ab55b;
+      }
+
+      .calc-tbl tr.row-total td.lbl {
+        background: var(--emerald-soft);
+        color: var(--red-text);
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      .calc-tbl tr.row-total .cell-val {
+        color: var(--red-text);
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+
+      .calc-tbl tr.row-advance td {
+        background: linear-gradient(135deg, #0d6a34 0%, #178a47 100%);
+        height: 36px;
+        border-top: 2px solid #095228;
+      }
+
+      .calc-tbl tr.row-advance td.lbl {
+        background: transparent;
+        color: #ffffff;
+        font-size: 0.96rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+
+      .calc-tbl tr.row-advance .cell-val {
+        color: #fff699;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .cell-input.is-invalid {
+        background: #fee2e2 !important;
+        color: #991b1b !important;
+      }
+
+      /* Attractive Made By Box */
+      .made-by {
+        margin-top: 4px;
+        padding: 9px 12px;
+        text-align: center;
+        border-radius: 8px;
+        border: 1px solid #c5d6e8;
+        background: linear-gradient(135deg, #f4f8fd 0%, #e7f0fa 100%);
+        color: var(--navy);
+        line-height: 1.35;
+      }
+
+      .made-by-top {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--ink-muted);
+      }
+
+      .made-by-name {
+        font-size: 0.92rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: var(--navy);
+        margin-top: 2px;
+      }
+
+      /* Surat City GSRTC Bus Banner */
+      .bus-banner {
+        margin-top: 10px;
+        position: relative;
+        width: 100%;
+        height: 152px;
+        border-radius: 9px;
+        border: 1px solid #b4c6dc;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0a2d5a 0%, #1a5ba4 65%, #e2ecf8 100%);
+      }
+
+      .bus-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 62%;
+        display: block;
+      }
+
+      .bus-banner-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 20px 14px 7px;
+        background: linear-gradient(to top, rgba(8, 38, 76, 0.88) 0%, rgba(8, 38, 76, 0.42) 55%, transparent 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .bus-banner-caption span.gu {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #e4effb;
+      }
+
+      .bus-banner-fallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .bus-banner.img-error img {
+        display: none;
+      }
+
+      .bus-banner.img-error .bus-banner-fallback {
+        display: flex;
+      }
+
+      /* Last Line: Total Hours Bar */
+      .total-hours-bar {
+        background: linear-gradient(135deg, #08264c 0%, #10427f 100%);
+        color: #ffffff;
+        border-top: 2px solid var(--gold-rule);
+        padding: 9px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.94rem;
+        font-weight: 800;
+      }
+
+      .total-hours-bar .th-label .gu {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #d6e7fa;
+        margin-left: 6px;
+      }
+
+      .total-hours-bar .th-value {
+        background: var(--yellow);
+        color: #9e0000;
+        padding: 3px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--gold-rule);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.98rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      /* Status Banner */
+      .status-bar {
+        display: none;
+        padding: 8px 14px;
+        border: 1px solid #93b4d7;
+        background: #eef5fc;
+        color: var(--navy);
+        font-size: 0.83rem;
+        font-weight: 600;
+        border-radius: 8px;
+      }
+
+      .status-bar.is-visible {
+        display: block;
+      }
+
+      .status-bar.is-error {
+        border-color: #dc2626;
+        background: #fef2f2;
+        color: #991b1b;
+      }
+
+      .status-bar.is-success {
+        border-color: #16a34a;
+        background: #f0fdf4;
+        color: #166534;
+      }
+
+      /* Action Buttons */
+      .actions-bar {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .btn {
+        min-height: 42px;
+        padding: 6px 10px;
+        border: 1.5px solid var(--navy);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--navy);
+        font-size: 0.78rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        line-height: 1.15;
+        box-shadow: 0 2px 5px rgba(10, 45, 90, 0.08);
+        transition: background-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+      }
+
+      .btn .btn-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .btn .sub {
+        font-size: 0.66rem;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+
+      .btn:hover {
+        background: #eaf2fc;
+        transform: translateY(-1px);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #0a2d5a 0%, #155196 100%);
+        color: #ffffff;
+        border-color: #0a2d5a;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #0e3b73 0%, #1960b2 100%);
+      }
+
+      .btn-sample {
+        background: #fff8c4;
+        border-color: #c29e00;
+        color: #4a3700;
+      }
+
+      .btn-sample:hover {
+        background: #fff08a;
+      }
+
+      .btn-pdf {
+        background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+        border-color: #991b1b;
+        color: #ffffff;
+      }
+
+      .btn-pdf:hover {
+        background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+      }
+
+      .btn-print {
+        background: linear-gradient(135deg, #0f6838 0%, #15803d 100%);
+        border-color: #0b512b;
+        color: #ffffff;
+      }
+
+      .btn-print:hover {
+        background: linear-gradient(135deg, #0b512b 0%, #166534 100%);
+      }
+
+      /* Print Fallback Modal (used automatically when an iframe blocks window.print()) */
+      .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 28, 56, 0.62);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.is-open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #b4c6dc;
+        box-shadow: 0 20px 50px rgba(8, 28, 56, 0.32);
+        overflow: hidden;
+      }
+
+      .modal-head {
+        background: var(--navy);
+        color: #ffffff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modal-head h3 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .modal-close {
+        background: rgba(255, 255, 255, 0.16);
+        border: 0;
+        color: #ffffff;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .modal-body {
+        padding: 16px;
+        font-size: 0.88rem;
+        color: var(--ink-secondary);
+        line-height: 1.5;
+      }
+
+      .modal-actions {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .modal-btn {
+        min-height: 44px;
+        border-radius: 8px;
+        border: 1.5px solid var(--navy);
+        background: #ffffff;
+        color: var(--navy);
+        font-size: 0.9rem;
+        font-weight: 800;
+        cursor: pointer;
+        padding: 8px 14px;
+      }
+
+      .modal-btn.primary {
+        background: #dc2626;
+        border-color: #b91c1c;
+        color: #ffffff;
+      }
+
+      .modal-btn.secondary {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #ffffff;
+      }
+
+      /* Collapsible Settings & Rate Chart */
+      .extra-panel {
+        background: #ffffff;
+        border: 1px solid #b6c8dc;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(10, 45, 90, 0.05);
+      }
+
+      .extra-panel summary {
+        padding: 9px 14px;
+        background: #f4f8fd;
+        color: var(--navy);
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .extra-panel summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .extra-panel summary::after {
+        content: "+ Show";
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--blue-accent);
+      }
+
+      .extra-panel[open] summary::after {
+        content: "− Hide";
+      }
+
+      .extra-panel-body {
+        padding: 12px 14px;
+        border-top: 1px solid #d5e0ec;
+      }
+
+      .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .s-field {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .s-field label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #334155;
+      }
+
+      .s-field input,
+      .s-field select {
+        height: 32px;
+        padding: 4px 8px;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #0f172a;
+        background: #ffffff;
+      }
+
+      .notice-strip {
+        margin-bottom: 10px;
+        padding: 7px 10px;
+        background: #fff8ea;
+        border: 1px solid #ecd095;
+        border-radius: 6px;
+        color: #7a4c00;
+        font-size: 0.76rem;
+        line-height: 1.4;
+      }
+
+      .slab-working-box {
+        margin-top: 10px;
+        padding: 8px 10px;
+        background: #f8fafd;
+        border: 1px solid #d5e0ec;
+        border-radius: 6px;
+      }
+
+      .slab-working-title {
+        margin: 0 0 5px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .slab-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 0.78rem;
+      }
+
+      .slab-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: #334155;
+      }
+
+      .slab-list .amt {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .slab-list .tot {
+        border-top: 1px solid #cbd5e1;
+        padding-top: 3px;
+        margin-top: 2px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .rate-table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+
+      .rate-table thead tr:first-child th {
+        background: var(--navy);
+        color: #ffffff;
+        padding: 7px 6px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+      }
+
+      .rate-table thead tr:nth-child(2) th {
+        background: #174985;
+        color: #f1f5f9;
+        padding: 5px 6px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .rate-table th.bus-col,
+      .rate-table td.bus-col {
+        text-align: left;
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        min-width: 185px;
+      }
+
+      .rate-table tbody td {
+        padding: 5px 7px;
+        border: 1px solid #cbd5e1;
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        background: #ffffff;
+        white-space: nowrap;
+      }
+
+      .rate-table tbody td.bus-col {
+        font-family: var(--font-sans);
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .rate-table tbody td.bus-col .gu {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 500;
+        color: #64748b;
+      }
+
+      .rate-table tbody tr {
+        cursor: pointer;
+      }
+
+      .rate-table tbody tr:hover td {
+        background: #f1f5f9;
+      }
+
+      .rate-table tbody tr.is-selected td {
+        background: #fff9c4;
+        font-weight: 700;
+        color: #000000;
+      }
+
+      .rate-table tbody tr.is-selected td.bus-col::after {
+        content: " (Active)";
+        font-size: 0.68rem;
+        color: #9e6b00;
+        font-weight: 700;
+      }
+
+      .print-only {
+        display: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 800px) {
+        .sheet-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .settings-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .actions-bar {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 540px) {
+        body {
+          padding: 6px 6px 20px;
+        }
+        .sheet-body {
+          padding: 8px;
+        }
+        .calc-tbl td {
+          height: 36px;
+        }
+        .calc-tbl td.lbl {
+          font-size: 0.76rem;
+          padding: 3px 6px;
+          white-space: normal;
+          line-height: 1.15;
+        }
+        .bus-banner {
+          height: 130px;
+        }
+        .total-hours-bar {
+          flex-direction: column;
+          align-items: center;
+          gap: 5px;
+          text-align: center;
+        }
+        .actions-bar {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .actions-bar .btn-primary {
+          grid-column: span 2;
+        }
+        .settings-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===== AUTO-SET 1-PAGE A4 PRINT ===== */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 8mm;
+        }
+
+        html,
+        body {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #ffffff !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .no-print,
+        .actions-bar,
+        .status-bar,
+        .extra-panel,
+        .modal-backdrop {
+          display: none !important;
+        }
+
+        .page-wrap {
+          max-width: 100% !important;
+          width: 100% !important;
+          margin: 0 !important;
+          gap: 0 !important;
+        }
+
+        .sheet {
+          border-radius: 8px !important;
+          border: 1.5px solid #0a2d5a !important;
+          box-shadow: none !important;
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+        }
+
+        .sheet-title-bar {
+          background: #0a2d5a !important;
+          color: #ffffff !important;
+          border-bottom: 3px solid #f0b429 !important;
+        }
+
+        .sheet-note-bar {
+          background: #fff9db !important;
+        }
+
+        .sheet-grid {
+          display: grid !important;
+          grid-template-columns: 1.38fr 1fr !important;
+          gap: 14px !important;
+        }
+
+        .cell-input,
+        .cell-select {
+          appearance: none !important;
+          -webkit-appearance: none !important;
+        }
+
+        .calc-tbl td.cell-yellow {
+          background: #fff699 !important;
+        }
+
+        .calc-tbl td.cell-blue {
+          background: #e3effc !important;
+        }
+
+        .calc-tbl td.cell-sage {
+          background: #ecf6ee !important;
+        }
+
+        .calc-tbl tr.row-total td {
+          background: #d7f2c9 !important;
+        }
+
+        .calc-tbl tr.row-advance td {
+          background: #0f6838 !important;
+        }
+
+        .bus-banner {
+          height: 150px !important;
+        }
+
+        .total-hours-bar {
+          background: #0a2d5a !important;
+          color: #ffffff !important;
+        }
+
+        .total-hours-bar .th-value {
+          background: #fff699 !important;
+          color: #9e0000 !important;
+        }
+
+        .print-only {
+          display: block !important;
+        }
+
+        .print-slab-note {
+          margin-top: 8px;
+          padding: 6px 9px;
+          border: 1px solid #94a3b8;
+          border-radius: 6px;
+          background: #f8fafc !important;
+          font-size: 9px;
+          color: #1e293b;
+          line-height: 1.35;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <!-- ===== MAIN CALCULATOR SHEET ===== -->
+      <section class="sheet" id="calculatorSheet" aria-label="GSRTC Casual Contract Charge Calculator">
+        <div class="sheet-title-bar">
+          <h1 class="sheet-title-main">GSRTC Casual Contract (CC) Charge Calculator (effective from 01-01-2027)</h1>
+          <p class="sheet-title-sub gu">ગુજરાત રાજ્ય માર્ગ વાહન વ્યવહાર નિગમ — કેઝ્યુઅલ કોન્ટ્રાક્ટ ભાડા ગણતરી પત્રક</p>
+        </div>
+        <div class="sheet-note-bar">
+          <span class="note-swatch" aria-hidden="true"></span>
+          <span>Enter trip details in the Yellow cells · <span class="gu">પીળા ખાનામાં મુસાફરીની વિગત ભરો</span></span>
+        </div>
+
+        <div class="sheet-body">
+          <div class="sheet-grid">
+            <!-- LEFT COLUMN -->
+            <div class="col-stack">
+              <div class="tbl-wrap">
+                <table class="calc-tbl left-top" aria-label="Trip summary details">
+                  <tbody>
+                    <tr>
+                      <td class="lbl"><label for="customerCategory">Customer category</label></td>
+                      <td class="cell cell-yellow">
+                        <select id="customerCategory" class="cell-select">
+                          <option value="individual">Individual</option>
+                          <option value="organization">Organization</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="busType">Bus type</label></td>
+                      <td class="cell cell-yellow">
+                        <select id="busType" class="cell-select"></select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Total trip KM (up/down)</td>
+                      <td class="cell cell-blue">
+                        <span class="cell-val" id="outTotalKm">560</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Total trip duration (hours)</td>
+                      <td class="cell cell-blue">
+                        <span class="cell-val" id="outDuration">19.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="overtimeHours">Overtime hours <span style="font-weight:500;font-size:0.7rem;color:#5c7088;">(after 10 hrs)</span></label></td>
+                      <td class="cell cell-blue" id="otCell" title="Auto-calculated: Total Duration − 10 hours">
+                        <input
+                          type="number"
+                          id="overtimeHours"
+                          class="cell-input num-right"
+                          min="0"
+                          step="0.5"
+                          value="9.0"
+                          readonly
+                          inputmode="decimal"
+                          aria-label="Overtime hours"
+                        />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="concessionType">Concession</label></td>
+                      <td class="cell cell-yellow">
+                        <div class="concession-wrap">
+                          <select id="concessionType" class="cell-select concession-sel" aria-label="Concession category">
+                            <option value="0">No Concession for General</option>
+                            <option value="10">Concession (10%)</option>
+                            <option value="20">Concession (20%)</option>
+                            <option value="25">Concession (25%)</option>
+                            <option value="30">Concession (30%)</option>
+                            <option value="50">Concession (50%)</option>
+                            <option value="custom">Custom (%)</option>
+                          </select>
+                          <input
+                            type="number"
+                            id="concessionCustomPct"
+                            class="cell-input concession-custom"
+                            min="0"
+                            max="100"
+                            step="0.5"
+                            value="0"
+                            inputmode="decimal"
+                            aria-label="Custom concession percentage"
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Toll / permit / other charges etc.</td>
+                      <td class="cell cell-blue">
+                        <span class="cell-val is-bold" id="outOtherTop">₹2,800.00</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tbl-wrap">
+                <table class="calc-tbl left-res" aria-label="Charge calculation breakdown">
+                  <tbody>
+                    <tr>
+                      <td class="lbl">KM-based charge</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outKmCharge">₹23,520.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Time-based charge</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outTimeCharge">₹17,000.00</span>
+                      </td>
+                    </tr>
+                    <tr class="row-strong">
+                      <td class="lbl">Higher of KM or time charge</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val is-bold" id="outHigherCharge">₹23,520.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Concession deduction (%)</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outConcessionPct">0%</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Concession deduction amount</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outConcessionAmt">₹0.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Charge after Concession</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outAfterConcession">₹23,520.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl" id="lblOvertimeCharge">Overtime charge (Rs. 230 /- per hr)</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outOvertimeCharge">₹1,840.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Other charges</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outOtherCharges">₹2,800.00</span>
+                      </td>
+                    </tr>
+                    <tr class="row-strong">
+                      <td class="lbl">Subtotal before GST</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val is-bold" id="outSubtotal">₹28,160.00</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl" id="lblGst">GST (5%)</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val" id="outGst">₹1,408.00</span>
+                      </td>
+                    </tr>
+                    <tr class="row-total">
+                      <td class="lbl">Total payable</td>
+                      <td class="cell">
+                        <span class="cell-val" id="outTotalPayable">₹29,568</span>
+                      </td>
+                    </tr>
+                    <tr class="row-strong">
+                      <td class="lbl" id="lblExtraDeposit">Extra deposit (20%)</td>
+                      <td class="cell cell-sage">
+                        <span class="cell-val is-bold" id="outExtraDeposit">₹5,914</span>
+                      </td>
+                    </tr>
+                    <tr class="row-advance">
+                      <td class="lbl">Total advance to pay</td>
+                      <td class="cell">
+                        <span class="cell-val" id="outTotalAdvance">₹35,482</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="col-stack">
+              <div class="tbl-wrap">
+                <table class="calc-tbl right-tbl" aria-label="Start date and time">
+                  <tbody>
+                    <tr>
+                      <td class="lbl"><label for="startDate">CC Start date</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="date" id="startDate" class="cell-input" value="2027-01-16" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="startTime">CC Start time</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="time" id="startTime" class="cell-input" value="05:00" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tbl-wrap">
+                <table class="calc-tbl right-tbl" aria-label="End date and time">
+                  <tbody>
+                    <tr>
+                      <td class="lbl"><label for="endDate">CC End date</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="date" id="endDate" class="cell-input" value="2027-01-17" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="endTime">CC End time</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="time" id="endTime" class="cell-input" value="00:00" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tbl-wrap">
+                <table class="calc-tbl right-tbl" aria-label="Trip distances">
+                  <tbody>
+                    <tr>
+                      <td class="lbl"><label for="trip1">Trip1 KM</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="trip1" class="cell-input num-center" min="0" step="1" value="560" inputmode="decimal" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="trip2">Trip2 KM</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="trip2" class="cell-input num-center" min="0" step="1" value="0" inputmode="decimal" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="trip3">Trip3 KM</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="trip3" class="cell-input num-center" min="0" step="1" value="0" inputmode="decimal" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="trip4">Trip4 KM</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="trip4" class="cell-input num-center" min="0" step="1" value="0" inputmode="decimal" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tbl-wrap">
+                <table class="calc-tbl right-tbl" aria-label="Additional charges">
+                  <tbody>
+                    <tr>
+                      <td class="lbl"><label for="tollCharge">Toll Charge</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="tollCharge" class="cell-input num-center" min="0" step="1" value="2500" inputmode="decimal" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="permitCharge">Permit Charge</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="permitCharge" class="cell-input num-center" min="0" step="1" value="0" inputmode="decimal" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl">Extra Psngr Charge</td>
+                      <td class="cell cell-blue">
+                        <span class="cell-val" style="justify-content: center;" id="outExtraPaxCharge">300</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="otherCharge">Other Charge(Border Tax etc.)</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="otherCharge" class="cell-input num-center" min="0" step="1" value="0" inputmode="decimal" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="tbl-wrap">
+                <table class="calc-tbl right-tbl" aria-label="Passengers and bus count">
+                  <tbody>
+                    <tr>
+                      <td class="lbl"><label for="extPsngr">Ext. Psngr</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="extPsngr" class="cell-input num-center" min="0" step="1" value="1" inputmode="numeric" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="lbl"><label for="numBuses">No. of Buses</label></td>
+                      <td class="cell cell-yellow">
+                        <input type="number" id="numBuses" class="cell-input num-center" min="1" step="1" value="1" inputmode="numeric" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Updated Attribution -->
+              <div class="made-by">
+                <div class="made-by-top">MADE BY</div>
+                <div class="made-by-name">DEPO MANAGER SURAT CITY</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-only print-slab-note" id="printSlabNote"></div>
+
+          <!-- Surat City GSRTC Bus Photo Banner -->
+          <div class="bus-banner" id="suratBusBanner">
+            <img
+              id="suratBusImg"
+              src="src/assets/images/surat_gsrtc_city_bus_1798278569685.jpg"
+              alt="Surat City GSRTC Bus"
+              referrerpolicy="no-referrer"
+              onerror="document.getElementById('suratBusBanner').classList.add('img-error')"
+            />
+            <div class="bus-banner-fallback" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                <circle cx="7" cy="18" r="2" />
+                <circle cx="16" cy="18" r="2" />
+              </svg>
+              <span>Surat City GSRTC Bus Service · સુરત સિટી એસ.ટી. બસ</span>
+            </div>
+            <div class="bus-banner-caption">
+              <span>Surat City GSRTC Bus</span>
+              <span class="gu">સુરત સિટી જી.એસ.આર.ટી.સી. બસ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Last Line: Total Hours Display -->
+        <div class="total-hours-bar" aria-live="polite">
+          <span class="th-label">
+            Total Hours <span class="gu">(કુલ મુસાફરી કલાકો)</span>
+          </span>
+          <span class="th-value" id="outTotalHoursLastLine">19.00 Hours (19 hrs 00 mins)</span>
+        </div>
+      </section>
+
+      <!-- Feedback / Validation Banner -->
+      <div id="statusBar" class="status-bar no-print" role="status" aria-live="polite"></div>
+
+      <!-- Working Action Buttons -->
+      <section class="actions-bar no-print" aria-label="Calculator controls">
+        <button type="button" class="btn btn-primary" id="calculateBtn">
+          <span class="btn-row">CALCULATE</span>
+          <span class="sub gu">ગણતરી કરો</span>
+        </button>
+        <button type="button" class="btn" id="resetBtn">
+          <span class="btn-row">RESET</span>
+          <span class="sub gu">રીસેટ</span>
+        </button>
+        <button type="button" class="btn btn-sample" id="loadSampleBtn">
+          <span class="btn-row">LOAD SAMPLE</span>
+          <span class="sub gu">નમૂનો લોડ કરો</span>
+        </button>
+        <button type="button" class="btn btn-print" id="printBtn">
+          <span class="btn-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>PRINT (A4)</span>
+          </span>
+          <span class="sub gu">A4 પ્રિન્ટ</span>
+        </button>
+        <button type="button" class="btn btn-pdf" id="pdfBtn">
+          <span class="btn-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>SAVE AS PDF</span>
+          </span>
+          <span class="sub gu">સીધું PDF ડાઉનલોડ</span>
+        </button>
+      </section>
+
+      <!-- Collapsible Settings & Time Slab Working -->
+      <details class="extra-panel no-print">
+        <summary>
+          <span>Settings &amp; Time Slab Working (Assumed Method) · <span class="gu">દર અને સમય સ્લેબ સેટિંગ્સ</span></span>
+        </summary>
+        <div class="extra-panel-body">
+          <div class="notice-strip">
+            <strong>Notice — Assumed Method:</strong> Time-based charge is calculated using a configurable <strong>assumed slab method</strong> (default: progressive 0–12 / 12–18 / 18–24 hr slabs matching the 24-hour table rate) and is <strong>not claimed to be an officially verified GSRTC circular rule</strong>. Adjust rates or formulas below anytime.
+          </div>
+
+          <div class="settings-grid">
+            <div class="s-field">
+              <label for="overtimeRate">Overtime Rate (₹/hr)</label>
+              <input type="number" id="overtimeRate" min="0" step="1" value="230" />
+            </div>
+            <div class="s-field">
+              <label for="extraPaxRate">Extra Psngr Rate (₹/pax)</label>
+              <input type="number" id="extraPaxRate" min="0" step="1" value="300" />
+            </div>
+            <div class="s-field">
+              <label for="gstPct">GST (%)</label>
+              <input type="number" id="gstPct" min="0" max="100" step="0.5" value="5" />
+            </div>
+            <div class="s-field">
+              <label for="depositPct">Extra Deposit (%)</label>
+              <input type="number" id="depositPct" min="0" max="100" step="0.5" value="20" />
+            </div>
+            <div class="s-field">
+              <label for="slabMode">Time Slab Formula</label>
+              <select id="slabMode">
+                <option value="progressive">Progressive (0–12 + 12–18 + 18–24)</option>
+                <option value="flat">Flat Bracket Rate</option>
+              </select>
+            </div>
+            <div class="s-field">
+              <label for="roundingMode">Duration Rounding</label>
+              <select id="roundingMode">
+                <option value="exact">Exact Minutes (Pro-rata)</option>
+                <option value="ceil30">Round Up to 30 Min</option>
+                <option value="ceil60">Round Up to Full Hour</option>
+              </select>
+            </div>
+            <div class="s-field">
+              <label for="otPerBus">Overtime Calculation</label>
+              <select id="otPerBus">
+                <option value="yes">Multiply by No. of Buses</option>
+                <option value="no">Total Hours (Single)</option>
+              </select>
+            </div>
+            <div class="s-field">
+              <label for="paxPerBus">Extra Psngr Calculation</label>
+              <select id="paxPerBus">
+                <option value="no">Total Ext. Psngr × Rate</option>
+                <option value="yes">Multiply by No. of Buses</option>
+              </select>
+            </div>
+            <div class="s-field">
+              <label for="otMode">Overtime Mode</label>
+              <select id="otMode">
+                <option value="auto">Auto (after threshold hrs)</option>
+                <option value="manual">Manual Entry</option>
+              </select>
+            </div>
+            <div class="s-field">
+              <label for="otThresholdHrs">Auto OT After (Hours)</label>
+              <input type="number" id="otThresholdHrs" min="0" max="48" step="0.5" value="10" />
+            </div>
+          </div>
+
+          <div class="slab-working-box">
+            <h3 class="slab-working-title">Live Calculation Detail (Billable KM &amp; Time Slabs)</h3>
+            <ul class="slab-list" id="slabDetailList"></ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Collapsible Complete 9-Bus Rate Chart -->
+      <details class="extra-panel no-print">
+        <summary>
+          <span>Complete 9-Bus GSRTC Rate Chart · <span class="gu">સંપૂર્ણ બસ ભાડા પત્રક (ક્લિક કરીને પસંદ કરો)</span></span>
+        </summary>
+        <div class="table-scroll">
+          <table class="rate-table" aria-label="GSRTC 9-bus Casual Contract rate chart">
+            <thead>
+              <tr>
+                <th rowspan="2" class="bus-col">Bus Type · <span class="gu">બસનો પ્રકાર</span></th>
+                <th rowspan="2">Min KM</th>
+                <th colspan="2">KM Rate (₹/km)</th>
+                <th colspan="3">Hourly Rate — Org (₹/hr)</th>
+                <th colspan="3">Hourly Rate — Ind (₹/hr)</th>
+                <th colspan="2">24-Hour Rate (₹)</th>
+              </tr>
+              <tr>
+                <th>Org</th>
+                <th>Ind</th>
+                <th>0–12</th>
+                <th>12–18</th>
+                <th>18–24</th>
+                <th>0–12</th>
+                <th>12–18</th>
+                <th>18–24</th>
+                <th>Org</th>
+                <th>Ind</th>
+              </tr>
+            </thead>
+            <tbody id="rateTableBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <!-- Print Fallback Modal (shows automatically if browser/preview blocks window.print()) -->
+    <div class="modal-backdrop no-print" id="printModal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="printModalTitle">A4 Print &amp; Download Options</h3>
+          <button type="button" class="modal-close" id="closePrintModal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin: 0;">
+            This preview window may block the direct print popup. Download the ready-to-print <strong>A4 PDF</strong> (1 page) or <strong>A4 PNG</strong> image below and print it directly.
+          </p>
+          <p class="gu" style="margin: 6px 0 0; font-size: 0.82rem; color: #334155;">
+            જો અહીંથી સીધી પ્રિન્ટ ન ખુલે તો નીચેથી <strong>A4 PDF</strong> અથવા <strong>PNG</strong> ડાઉનલોડ કરીને તરત પ્રિન્ટ કાઢો.
+          </p>
+          <div class="modal-actions">
+            <button type="button" class="modal-btn primary" id="modalDownloadPdf">Download Ready-to-Print A4 PDF</button>
+            <button type="button" class="modal-btn secondary" id="modalDownloadPng">Download A4 Image (PNG)</button>
+            <button type="button" class="modal-btn" id="modalRetryPrint">Try Browser Print Dialog Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* =========================================================================
+         1. CONFIGURABLE SLAB SETTINGS & EXACT 9-BUS GSRTC RATE CHART
+         ========================================================================= */
+      const SLAB_CONFIG = {
+        slab1End: 12,
+        slab2End: 18,
+        fullBlockHrs: 24
+      };
+
+      const BUS_RATES = [
+        {
+          id: "mini",
+          name: "Mini",
+          nameGu: "મિની બસ",
+          minKm: 240,
+          kmRateOrg: 45,
+          kmRateInd: 35,
+          h0_12Org: 1020,
+          h12_18Org: 850,
+          h18_24Org: 680,
+          h0_12Ind: 816,
+          h12_18Ind: 680,
+          h18_24Ind: 544,
+          r24Org: 21420,
+          r24Ind: 17136
+        },
+        {
+          id: "express",
+          name: "Express",
+          nameGu: "એક્સપ્રેસ બસ",
+          minKm: 240,
+          kmRateOrg: 53,
+          kmRateInd: 42,
+          h0_12Org: 1190,
+          h12_18Org: 1020,
+          h18_24Org: 850,
+          h0_12Ind: 952,
+          h12_18Ind: 816,
+          h18_24Ind: 680,
+          r24Org: 25500,
+          r24Ind: 20400
+        },
+        {
+          id: "gujarat_nagari",
+          name: "Gujarat Nagari",
+          nameGu: "ગુજરાત નગરી",
+          minKm: 240,
+          kmRateOrg: 56,
+          kmRateInd: 45,
+          h0_12Org: 1448,
+          h12_18Org: 1108,
+          h18_24Org: 768,
+          h0_12Ind: 1156,
+          h12_18Ind: 884,
+          h18_24Ind: 612,
+          r24Org: 28632,
+          r24Ind: 22848
+        },
+        {
+          id: "luxury_non_ac_sleeper",
+          name: "Luxury / Non-AC Sleeper",
+          nameGu: "લક્ઝરી / નોન-એસી સ્લીપર",
+          minKm: 300,
+          kmRateOrg: 63,
+          kmRateInd: 52,
+          h0_12Org: 1700,
+          h12_18Org: 1360,
+          h18_24Org: 906,
+          h0_12Ind: 1360,
+          h12_18Ind: 1020,
+          h18_24Ind: 680,
+          r24Org: 33996,
+          r24Ind: 26520
+        },
+        {
+          id: "electric_ac",
+          name: "Electric AC Bus",
+          nameGu: "ઇલેક્ટ્રિક એસી બસ",
+          minKm: 200,
+          kmRateOrg: 85,
+          kmRateInd: 85,
+          h0_12Org: 1473,
+          h12_18Org: 1360,
+          h18_24Org: 1246,
+          h0_12Ind: 1473,
+          h12_18Ind: 1360,
+          h18_24Ind: 1246,
+          r24Org: 33312,
+          r24Ind: 33312
+        },
+        {
+          id: "double_decker_electric_ac",
+          name: "Double Decker Electric AC",
+          nameGu: "ડબલ ડેકર ઇલેક્ટ્રિક એસી",
+          minKm: 200,
+          kmRateOrg: 170,
+          kmRateInd: 170,
+          h0_12Org: 2946,
+          h12_18Org: 2719,
+          h18_24Org: 2493,
+          h0_12Ind: 2946,
+          h12_18Ind: 2719,
+          h18_24Ind: 2493,
+          r24Org: 66624,
+          r24Ind: 66624
+        },
+        {
+          id: "ac_seater",
+          name: "AC Seater",
+          nameGu: "એસી સીટર",
+          minKm: 400,
+          kmRateOrg: 78,
+          kmRateInd: 63,
+          h0_12Org: 2833,
+          h12_18Org: 2549,
+          h18_24Org: 2266,
+          h0_12Ind: 2266,
+          h12_18Ind: 2039,
+          h18_24Ind: 1813,
+          r24Org: 62886,
+          r24Ind: 50304
+        },
+        {
+          id: "volvo_43",
+          name: "Volvo Seater 43",
+          nameGu: "વોલ્વો સીટર 43",
+          minKm: 500,
+          kmRateOrg: 106,
+          kmRateInd: 85,
+          h0_12Org: 4674,
+          h12_18Org: 4391,
+          h18_24Org: 4108,
+          h0_12Ind: 3739,
+          h12_18Ind: 3512,
+          h18_24Ind: 3286,
+          r24Org: 107082,
+          r24Ind: 85656
+        },
+        {
+          id: "volvo_47",
+          name: "Volvo Seater 47",
+          nameGu: "વોલ્વો સીટર 47",
+          minKm: 500,
+          kmRateOrg: 116,
+          kmRateInd: 93,
+          h0_12Org: 5132,
+          h12_18Org: 4804,
+          h18_24Org: 4493,
+          h0_12Ind: 4090,
+          h12_18Ind: 3841,
+          h18_24Ind: 3598,
+          r24Org: 117366,
+          r24Ind: 93714
+        }
+      ];
+
+      const SAMPLE = {
+        customerCategory: "individual",
+        busId: "express",
+        startDate: "2027-01-16",
+        startTime: "05:00",
+        endDate: "2027-01-17",
+        endTime: "00:00",
+        trip1: 560,
+        trip2: 0,
+        trip3: 0,
+        trip4: 0,
+        overtimeHours: 9.0,
+        concessionType: "0",
+        concessionCustomPct: 0,
+        tollCharge: 2500,
+        permitCharge: 0,
+        otherCharge: 0,
+        extPsngr: 1,
+        numBuses: 1,
+        overtimeRate: 230,
+        extraPaxRate: 300,
+        gstPct: 5,
+        depositPct: 20,
+        slabMode: "progressive",
+        roundingMode: "exact",
+        otPerBus: "yes",
+        paxPerBus: "no",
+        otMode: "auto",
+        otThresholdHrs: 10
+      };
+
+      /* =========================================================================
+         2. DOM REFERENCES & STATE
+         ========================================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        customerCategory: $("customerCategory"),
+        busType: $("busType"),
+        overtimeHours: $("overtimeHours"),
+        concessionType: $("concessionType"),
+        concessionCustomPct: $("concessionCustomPct"),
+        startDate: $("startDate"),
+        startTime: $("startTime"),
+        endDate: $("endDate"),
+        endTime: $("endTime"),
+        trip1: $("trip1"),
+        trip2: $("trip2"),
+        trip3: $("trip3"),
+        trip4: $("trip4"),
+        tollCharge: $("tollCharge"),
+        permitCharge: $("permitCharge"),
+        otherCharge: $("otherCharge"),
+        extPsngr: $("extPsngr"),
+        numBuses: $("numBuses"),
+        overtimeRate: $("overtimeRate"),
+        extraPaxRate: $("extraPaxRate"),
+        gstPct: $("gstPct"),
+        depositPct: $("depositPct"),
+        slabMode: $("slabMode"),
+        roundingMode: $("roundingMode"),
+        otPerBus: $("otPerBus"),
+        paxPerBus: $("paxPerBus"),
+        otMode: $("otMode"),
+        otThresholdHrs: $("otThresholdHrs"),
+        statusBar: $("statusBar"),
+        rateTableBody: $("rateTableBody"),
+        printModal: $("printModal")
+      };
+
+      const inrDec = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      const inrRound = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+
+      const numFmt = new Intl.NumberFormat("en-IN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+
+      const fmtINR = (v) => inrDec.format(Number.isFinite(v) && !Object.is(v, -0) ? v : 0);
+      const fmtINRRound = (v) => inrRound.format(Number.isFinite(v) ? Math.round(v) : 0);
+      const fmtNum = (v) => numFmt.format(Number.isFinite(v) && !Object.is(v, -0) ? v : 0);
+
+      let lastCalc = null;
+      let statusTimer = null;
+
+      function showStatus(msg, type = "info", hideAfter = 0) {
+        if (statusTimer) {
+          clearTimeout(statusTimer);
+          statusTimer = null;
+        }
+        els.statusBar.className = "status-bar is-visible";
+        if (type === "error") els.statusBar.classList.add("is-error");
+        if (type === "success") els.statusBar.classList.add("is-success");
+        els.statusBar.textContent = msg;
+        if (hideAfter > 0) {
+          statusTimer = setTimeout(() => {
+            els.statusBar.className = "status-bar";
+            els.statusBar.textContent = "";
+          }, hideAfter);
+        }
+      }
+
+      function clearStatus() {
+        if (statusTimer) {
+          clearTimeout(statusTimer);
+          statusTimer = null;
+        }
+        els.statusBar.className = "status-bar";
+        els.statusBar.textContent = "";
+      }
+
+      function readNum(el, max = Infinity, clamp = false) {
+        let v = parseFloat(el.value);
+        if (Number.isNaN(v)) v = 0;
+        let bad = false;
+        if (v < 0) {
+          v = 0;
+          bad = true;
+          if (clamp) el.value = "0";
+        }
+        if (v > max) {
+          v = max;
+          bad = true;
+          if (clamp) el.value = String(max);
+        }
+        el.classList.toggle("is-invalid", bad && !clamp);
+        return { value: v, invalid: bad };
+      }
+
+      function getBus() {
+        return BUS_RATES.find((b) => b.id === els.busType.value) || BUS_RATES[1];
+      }
+
+      function getRates(bus, cat) {
+        const isOrg = cat === "organization";
+        return {
+          minKm: bus.minKm,
+          kmRate: isOrg ? bus.kmRateOrg : bus.kmRateInd,
+          h1: isOrg ? bus.h0_12Org : bus.h0_12Ind,
+          h2: isOrg ? bus.h12_18Org : bus.h12_18Ind,
+          h3: isOrg ? bus.h18_24Org : bus.h18_24Ind,
+          r24: isOrg ? bus.r24Org : bus.r24Ind
+        };
+      }
+
+      function formatDisplayDate(dStr) {
+        if (!dStr) return "—";
+        const parts = dStr.split("-");
+        if (parts.length !== 3) return dStr;
+        return `${parts[2]}-${parts[1]}-${parts[0].slice(2)}`;
+      }
+
+      function formatDisplayTime(tStr) {
+        if (!tStr) return "—";
+        const [hRaw, mRaw] = tStr.split(":");
+        let h = parseInt(hRaw, 10);
+        if (Number.isNaN(h)) return tStr;
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        return `${String(h).padStart(2, "0")}:${mRaw || "00"} ${ampm}`;
+      }
+
+      /* =========================================================================
+         3. ASSUMED TIME SLAB CALCULATION
+         ========================================================================= */
+      function computeTimeCharge(rawHours, rates, mode, rounding) {
+        if (!Number.isFinite(rawHours) || rawHours <= 0) {
+          return { perBus: 0, billedHours: 0, lines: [{ label: "No elapsed hours", amount: 0 }] };
+        }
+
+        let billedHours = rawHours;
+        if (rounding === "ceil30") billedHours = Math.ceil(rawHours * 2) / 2;
+        if (rounding === "ceil60") billedHours = Math.ceil(rawHours);
+
+        const block = SLAB_CONFIG.fullBlockHrs;
+        const s1 = SLAB_CONFIG.slab1End;
+        const s2 = SLAB_CONFIG.slab2End;
+
+        const fullBlocks = Math.floor(billedHours / block);
+        const rem = Math.max(0, billedHours - fullBlocks * block);
+
+        const lines = [];
+        let perBus = 0;
+
+        if (fullBlocks > 0) {
+          const amt = fullBlocks * rates.r24;
+          perBus += amt;
+          lines.push({ label: `${fullBlocks} × ${block} hr block @ ${fmtINRRound(rates.r24)}`, amount: amt });
+        }
+
+        if (rem > 1e-9) {
+          if (mode === "progressive") {
+            const h1 = Math.min(rem, s1);
+            const h2 = Math.min(Math.max(rem - s1, 0), s2 - s1);
+            const h3 = Math.max(rem - s2, 0);
+
+            if (h1 > 1e-9) {
+              const a1 = h1 * rates.h1;
+              perBus += a1;
+              lines.push({ label: `0–${s1} hr slab: ${h1.toFixed(2)} hrs × ₹${rates.h1}`, amount: a1 });
+            }
+            if (h2 > 1e-9) {
+              const a2 = h2 * rates.h2;
+              perBus += a2;
+              lines.push({ label: `${s1}–${s2} hr slab: ${h2.toFixed(2)} hrs × ₹${rates.h2}`, amount: a2 });
+            }
+            if (h3 > 1e-9) {
+              const a3 = h3 * rates.h3;
+              perBus += a3;
+              lines.push({ label: `${s2}–${block} hr slab: ${h3.toFixed(2)} hrs × ₹${rates.h3}`, amount: a3 });
+            }
+          } else {
+            let rate = rates.h1;
+            let tag = `0–${s1} hr`;
+            if (rem > s2) {
+              rate = rates.h3;
+              tag = `${s2}–${block} hr`;
+            } else if (rem > s1) {
+              rate = rates.h2;
+              tag = `${s1}–${s2} hr`;
+            }
+            const amt = rem * rate;
+            perBus += amt;
+            lines.push({ label: `Flat ${tag} bracket: ${rem.toFixed(2)} hrs × ₹${rate}`, amount: amt });
+          }
+        }
+
+        return { perBus, billedHours, lines };
+      }
+
+      /* =========================================================================
+         4. MAIN CALCULATION ENGINE
+         ========================================================================= */
+      function recalculate(explicit = false) {
+        const errors = [];
+        const bus = getBus();
+        const cat = els.customerCategory.value;
+        const rates = getRates(bus, cat);
+        syncSelectedRateRow();
+
+        const sDate = els.startDate.value;
+        const sTime = els.startTime.value;
+        const eDate = els.endDate.value;
+        const eTime = els.endTime.value;
+        let durationHrs = 0;
+
+        [els.startDate, els.startTime, els.endDate, els.endTime].forEach((el) => el.classList.remove("is-invalid"));
+
+        if (!sDate || !sTime || !eDate || !eTime) {
+          if (explicit) errors.push("Please fill Start date, Start time, End date, and End time.");
+        } else {
+          const startDt = new Date(`${sDate}T${sTime}`);
+          const endDt = new Date(`${eDate}T${eTime}`);
+          if (Number.isNaN(startDt.getTime()) || Number.isNaN(endDt.getTime())) {
+            errors.push("Invalid start or end date/time.");
+          } else {
+            const diffHrs = (endDt.getTime() - startDt.getTime()) / 3600000;
+            if (diffHrs < 0) {
+              errors.push("CC End date/time must be after CC Start date/time.");
+              els.endDate.classList.add("is-invalid");
+            } else {
+              durationHrs = diffHrs;
+            }
+          }
+        }
+
+        const t1 = readNum(els.trip1, Infinity, explicit);
+        const t2 = readNum(els.trip2, Infinity, explicit);
+        const t3 = readNum(els.trip3, Infinity, explicit);
+        const t4 = readNum(els.trip4, Infinity, explicit);
+        if (t1.invalid || t2.invalid || t3.invalid || t4.invalid) errors.push("Trip KM cannot be negative.");
+
+        const actualKm = t1.value + t2.value + t3.value + t4.value;
+        const billableKm = Math.max(actualKm, rates.minKm);
+
+        let numBuses = parseInt(els.numBuses.value, 10);
+        if (Number.isNaN(numBuses) || numBuses < 1) {
+          errors.push("No. of Buses must be at least 1.");
+          els.numBuses.classList.add("is-invalid");
+          numBuses = 1;
+          if (explicit) els.numBuses.value = "1";
+        } else {
+          els.numBuses.classList.remove("is-invalid");
+        }
+
+        // Auto-calculate Overtime after threshold hours (default: 10 hrs)
+        const otThreshold = readNum(els.otThresholdHrs, 48, explicit);
+        let otHrsValue = 0;
+        let otInvalid = false;
+        const otCell = $("otCell");
+        const otLbl = document.querySelector('label[for="overtimeHours"]');
+
+        if (els.otMode.value === "auto") {
+          otHrsValue = Math.max(0, Math.round((durationHrs - otThreshold.value) * 100) / 100);
+          els.overtimeHours.value = otHrsValue.toFixed(otHrsValue % 1 === 0 ? 1 : 2);
+          els.overtimeHours.readOnly = true;
+          els.overtimeHours.classList.remove("is-invalid");
+          if (otCell) {
+            otCell.classList.remove("cell-yellow");
+            otCell.classList.add("cell-blue");
+            otCell.title = `Auto-calculated: max(0, Duration − ${fmtNum(otThreshold.value)} hrs)`;
+          }
+          if (otLbl) {
+            otLbl.innerHTML = `Overtime hours <span style="font-weight:500;font-size:0.7rem;color:#5c7088;">(after ${fmtNum(otThreshold.value)} hrs)</span>`;
+          }
+        } else {
+          els.overtimeHours.readOnly = false;
+          if (otCell) {
+            otCell.classList.remove("cell-blue");
+            otCell.classList.add("cell-yellow");
+            otCell.title = "Manual entry: type overtime hours";
+          }
+          if (otLbl) {
+            otLbl.innerHTML = `Overtime hours <span style="font-weight:500;font-size:0.7rem;color:#5c7088;">(manual)</span>`;
+          }
+          const manualOt = readNum(els.overtimeHours, Infinity, explicit);
+          otHrsValue = manualOt.value;
+          otInvalid = manualOt.invalid;
+        }
+        const otHrs = { value: otHrsValue, invalid: otInvalid };
+        const otRate = readNum(els.overtimeRate, Infinity, explicit);
+        const toll = readNum(els.tollCharge, Infinity, explicit);
+        const permit = readNum(els.permitCharge, Infinity, explicit);
+        const other = readNum(els.otherCharge, Infinity, explicit);
+        const extPsngr = readNum(els.extPsngr, Infinity, explicit);
+        const paxRate = readNum(els.extraPaxRate, Infinity, explicit);
+        const gstPct = readNum(els.gstPct, 100, explicit);
+        const depositPct = readNum(els.depositPct, 100, explicit);
+
+        if (otHrs.invalid || toll.invalid || permit.invalid || other.invalid || extPsngr.invalid) {
+          errors.push("Charges, overtime, and extra passengers cannot be negative.");
+        }
+
+        let concessionPct = 0;
+        let concessionLabel = "No Concession for General";
+        if (els.concessionType.value === "custom") {
+          els.concessionCustomPct.classList.add("is-shown");
+          const cObj = readNum(els.concessionCustomPct, 100, explicit);
+          concessionPct = cObj.value;
+          concessionLabel = `Custom (${fmtNum(concessionPct)}%)`;
+          if (cObj.invalid) errors.push("Concession percentage must be between 0 and 100.");
+        } else {
+          els.concessionCustomPct.classList.remove("is-shown");
+          concessionPct = parseFloat(els.concessionType.value) || 0;
+          concessionLabel = els.concessionType.options[els.concessionType.selectedIndex].text;
+        }
+
+        const paxMult = els.paxPerBus.value === "yes" ? numBuses : 1;
+        const extraPaxCharge = extPsngr.value * paxRate.value * paxMult;
+        const otherTotal = toll.value + permit.value + extraPaxCharge + other.value;
+
+        const kmCharge = billableKm * rates.kmRate * numBuses;
+        const timeRes = computeTimeCharge(durationHrs, rates, els.slabMode.value, els.roundingMode.value);
+        const timeCharge = timeRes.perBus * numBuses;
+
+        const higherCharge = Math.max(kmCharge, timeCharge);
+        const higherSource =
+          kmCharge === timeCharge ? "Equal" : kmCharge > timeCharge ? "KM-based charge" : "Time-based charge";
+
+        const concessionAmt = (higherCharge * concessionPct) / 100;
+        const afterConcession = Math.max(0, higherCharge - concessionAmt);
+
+        const otMult = els.otPerBus.value === "yes" ? numBuses : 1;
+        const overtimeCharge = otHrs.value * otRate.value * otMult;
+
+        const subtotal = afterConcession + overtimeCharge + otherTotal;
+        const gstAmt = (subtotal * gstPct.value) / 100;
+        const totalPayableRounded = Math.round(subtotal + gstAmt);
+        const extraDepositRounded = Math.round((totalPayableRounded * depositPct.value) / 100);
+        const totalAdvanceRounded = totalPayableRounded + extraDepositRounded;
+
+        const totalMinsRounded = Math.round(Math.max(0, durationHrs) * 60);
+        const thHrs = Math.floor(totalMinsRounded / 60);
+        const thMins = String(totalMinsRounded % 60).padStart(2, "0");
+        const totalHoursText = `${durationHrs.toFixed(2)} Hours (${thHrs} hrs ${thMins} mins)`;
+
+        // Store snapshot for direct A4 PDF / PNG generation
+        lastCalc = {
+          busName: bus.name,
+          categoryLabel: cat === "organization" ? "Organization" : "Individual",
+          sDate,
+          sTime,
+          eDate,
+          eTime,
+          t1: t1.value,
+          t2: t2.value,
+          t3: t3.value,
+          t4: t4.value,
+          actualKm,
+          minKm: rates.minKm,
+          billableKm,
+          kmRate: rates.kmRate,
+          durationHrs,
+          totalHoursText,
+          otHrs: otHrs.value,
+          otRate: otRate.value,
+          concessionLabel,
+          concessionPct,
+          concessionAmt,
+          toll: toll.value,
+          permit: permit.value,
+          extraPaxCharge,
+          other: other.value,
+          otherTotal,
+          extPsngr: extPsngr.value,
+          numBuses,
+          kmCharge,
+          timeCharge,
+          higherCharge,
+          afterConcession,
+          overtimeCharge,
+          subtotal,
+          gstPct: gstPct.value,
+          gstAmt,
+          totalPayableRounded,
+          depositPct: depositPct.value,
+          extraDepositRounded,
+          totalAdvanceRounded,
+          modeTxt: els.slabMode.value === "progressive" ? "Progressive Slabs (0–12 / 12–18 / 18–24)" : "Flat Bracket Rate",
+          timeLines: timeRes.lines
+        };
+
+        // Update DOM
+        $("outTotalKm").textContent = fmtNum(actualKm);
+        $("outDuration").textContent = durationHrs.toFixed(2);
+        $("outOtherTop").textContent = fmtINR(otherTotal);
+        $("outExtraPaxCharge").textContent = fmtNum(extraPaxCharge);
+
+        $("outKmCharge").textContent = fmtINR(kmCharge);
+        $("outTimeCharge").textContent = fmtINR(timeCharge);
+        $("outHigherCharge").textContent = fmtINR(higherCharge);
+        $("outConcessionPct").textContent = `${fmtNum(concessionPct)}%`;
+        $("outConcessionAmt").textContent = fmtINR(concessionAmt);
+        $("outAfterConcession").textContent = fmtINR(afterConcession);
+
+        $("lblOvertimeCharge").textContent = `Overtime charge (Rs. ${fmtNum(otRate.value)} /- per hr)`;
+        $("outOvertimeCharge").textContent = fmtINR(overtimeCharge);
+
+        $("outOtherCharges").textContent = fmtINR(otherTotal);
+        $("outSubtotal").textContent = fmtINR(subtotal);
+
+        $("lblGst").textContent = `GST (${fmtNum(gstPct.value)}%)`;
+        $("outGst").textContent = fmtINR(gstAmt);
+
+        $("outTotalPayable").textContent = fmtINRRound(totalPayableRounded);
+
+        $("lblExtraDeposit").textContent = `Extra deposit (${fmtNum(depositPct.value)}%)`;
+        $("outExtraDeposit").textContent = fmtINRRound(extraDepositRounded);
+
+        $("outTotalAdvance").textContent = fmtINRRound(totalAdvanceRounded);
+        $("outTotalHoursLastLine").textContent = totalHoursText;
+
+        const list = $("slabDetailList");
+        list.innerHTML = "";
+        const addRow = (text, val, isTot = false) => {
+          const li = document.createElement("li");
+          if (isTot) li.className = "tot";
+          li.innerHTML = `<span>${text}</span><span class="amt">${val}</span>`;
+          list.appendChild(li);
+        };
+        addRow(
+          `KM Charge: max(${fmtNum(actualKm)}, min ${rates.minKm}) = ${fmtNum(billableKm)} km × ₹${rates.kmRate} × ${numBuses} bus`,
+          fmtINR(kmCharge)
+        );
+        timeRes.lines.forEach((l) => addRow(l.label, fmtINR(l.amount)));
+        addRow(
+          `Time Charge (${els.slabMode.value === "progressive" ? "Progressive slabs" : "Flat bracket"}, ${numBuses} bus)`,
+          fmtINR(timeCharge),
+          true
+        );
+        addRow(
+          `Higher Base: ${higherSource} | Extra Psngr: ${fmtNum(extPsngr.value)} × ₹${fmtNum(paxRate.value)}`,
+          fmtINR(higherCharge)
+        );
+
+        $("printSlabNote").innerHTML = `
+          <strong>Calculation Basis:</strong> ${bus.name} (${lastCalc.categoryLabel}) ·
+          Min KM: ${rates.minKm} km · Billable KM: ${fmtNum(billableKm)} km × ₹${rates.kmRate}/km × ${numBuses} bus = ${fmtINR(kmCharge)} ·
+          <strong>Time Charge (Assumed — ${lastCalc.modeTxt}):</strong> ${timeRes.lines.map((l) => `${l.label} (${fmtINR(l.amount)})`).join(" + ")} = ${fmtINR(timeCharge)}.
+          <br /><em>Note: Hourly slab time calculation is an assumed method based on the reference rate table (not officially verified GSRTC circular).</em>
+        `;
+
+        if (errors.length > 0) {
+          showStatus(errors.join(" "), "error");
+        } else if (explicit) {
+          clearStatus();
+        }
+      }
+
+      /* =========================================================================
+         5. PURE-JS REAL A4 PDF & PNG GENERATOR (NO CDN, WORKS IN IFRAMES & OFFLINE)
+         ========================================================================= */
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawTableBlock(ctx, x, y, w, rows, ratio = 0.6) {
+        const rowH = 50;
+        const totalH = rows.reduce((s, r) => s + (r.h || rowH), 0);
+        const splitX = x + Math.round(w * ratio);
+
+        ctx.save();
+        drawRoundedRect(ctx, x, y, w, totalH, 10);
+        ctx.clip();
+
+        let cy = y;
+        rows.forEach((r, idx) => {
+          const rh = r.h || rowH;
+          // Backgrounds
+          ctx.fillStyle = r.lblBg || "#fdf1e3";
+          ctx.fillRect(x, cy, splitX - x, rh);
+
+          ctx.fillStyle = r.valBg || "#ecf6ee";
+          ctx.fillRect(splitX, cy, w - (splitX - x), rh);
+
+          // Horizontal divider
+          if (idx > 0) {
+            ctx.strokeStyle = "#b5c6da";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(x, cy);
+            ctx.lineTo(x + w, cy);
+            ctx.stroke();
+          }
+
+          // Vertical divider
+          ctx.strokeStyle = "#b5c6da";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(splitX, cy);
+          ctx.lineTo(splitX, cy + rh);
+          ctx.stroke();
+
+          // Label text
+          ctx.fillStyle = r.lblColor || "#162335";
+          ctx.font = r.lblFont || '700 18px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(r.label, x + 14, cy + rh / 2, splitX - x - 24);
+
+          // Value text
+          ctx.fillStyle = r.valColor || "#0f172a";
+          ctx.font = r.valFont || '600 19px "IBM Plex Mono", Consolas, monospace';
+          ctx.textAlign = r.align || "right";
+          const vx = r.align === "center" ? splitX + (w - (splitX - x)) / 2 : x + w - 14;
+          ctx.fillText(String(r.value), vx, cy + rh / 2, w - (splitX - x) - 20);
+
+          cy += rh;
+        });
+
+        ctx.restore();
+
+        // Outer border
+        ctx.strokeStyle = "#7f9cb9";
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, x, y, w, totalH, 10);
+        ctx.stroke();
+
+        return totalH;
+      }
+
+      async function renderA4Canvas() {
+        if (!lastCalc) recalculate(true);
+        const c = lastCalc;
+
+        // A4 Portrait at ~150 DPI: 1240 x 1754 px
+        const W = 1240;
+        const H = 1754;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // White page background
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        // Sheet card outer bounds
+        const pad = 42;
+        const sx = pad;
+        const sy = pad;
+        const sw = W - pad * 2;
+        const sh = H - pad * 2;
+
+        ctx.save();
+        drawRoundedRect(ctx, sx, sy, sw, sh, 16);
+        ctx.clip();
+
+        // Header Navy Bar
+        const hdrH = 112;
+        const hdrGrad = ctx.createLinearGradient(sx, sy, sx + sw, sy + hdrH);
+        hdrGrad.addColorStop(0, "#08264c");
+        hdrGrad.addColorStop(0.6, "#10427f");
+        hdrGrad.addColorStop(1, "#185aa5");
+        ctx.fillStyle = hdrGrad;
+        ctx.fillRect(sx, sy, sw, hdrH);
+
+        // Gold bar
+        ctx.fillStyle = "#f0b429";
+        ctx.fillRect(sx, sy + hdrH - 6, sw, 6);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 28px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("GSRTC Casual Contract (CC) Charge Calculator (effective from 01-01-2027)", W / 2, sy + 44, sw - 40);
+
+        ctx.fillStyle = "#d6e7fa";
+        ctx.font = '600 18px "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("Gujarat State Road Transport Corporation · Estimate Sheet", W / 2, sy + 82, sw - 40);
+
+        // Soft Yellow Note Strip
+        const noteY = sy + hdrH;
+        const noteH = 40;
+        ctx.fillStyle = "#fff9db";
+        ctx.fillRect(sx, noteY, sw, noteH);
+        ctx.fillStyle = "#7c4d00";
+        ctx.font = '700 16px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+        ctx.fillText("Yellow cells = Input Details  ·  Blue cells = Auto Summary  ·  Green cells = Calculated Charges", W / 2, noteY + noteH / 2);
+        ctx.strokeStyle = "#e7d18c";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, noteY + noteH);
+        ctx.lineTo(sx + sw, noteY + noteH);
+        ctx.stroke();
+
+        // Two-Column Body
+        const bodyX = sx + 26;
+        const bodyY = noteY + noteH + 24;
+        const gap = 22;
+        const bodyW = sw - 52;
+        const leftW = Math.round((bodyW - gap) * 0.58);
+        const rightW = bodyW - gap - leftW;
+        const rightX = bodyX + leftW + gap;
+
+        // Left Top Table
+        let ly = bodyY;
+        ly += drawTableBlock(ctx, bodyX, ly, leftW, [
+          { label: "Customer category", value: c.categoryLabel, valBg: "#fff699", align: "center" },
+          { label: "Bus type", value: c.busName, valBg: "#fff699", align: "center" },
+          { label: "Total trip KM (up/down)", value: fmtNum(c.actualKm), valBg: "#e3effc" },
+          { label: "Total trip duration (hours)", value: c.durationHrs.toFixed(2), valBg: "#e3effc" },
+          { label: "Overtime hours", value: fmtNum(c.otHrs), valBg: "#e3effc" },
+          { label: "Concession", value: c.concessionLabel, valBg: "#fff699", align: "center", valFont: '600 15px "Plus Jakarta Sans", sans-serif' },
+          { label: "Toll / permit / other charges etc.", value: fmtINR(c.otherTotal), valBg: "#e3effc", valFont: '700 19px "IBM Plex Mono", monospace' }
+        ], 0.58);
+
+        ly += 20;
+
+        // Left Results Table
+        ly += drawTableBlock(ctx, bodyX, ly, leftW, [
+          { label: "KM-based charge", value: fmtINR(c.kmCharge) },
+          { label: "Time-based charge", value: fmtINR(c.timeCharge) },
+          { label: "Higher of KM or time charge", value: fmtINR(c.higherCharge), lblBg: "#f5e6d6", lblColor: "#0a2d5a", valColor: "#0a2d5a", valFont: '700 19px "IBM Plex Mono", monospace' },
+          { label: "Concession deduction (%)", value: `${fmtNum(c.concessionPct)}%` },
+          { label: "Concession deduction amount", value: fmtINR(c.concessionAmt) },
+          { label: "Charge after Concession", value: fmtINR(c.afterConcession) },
+          { label: `Overtime charge (Rs. ${fmtNum(c.otRate)} /- per hr)`, value: fmtINR(c.overtimeCharge) },
+          { label: "Other charges", value: fmtINR(c.otherTotal) },
+          { label: "Subtotal before GST", value: fmtINR(c.subtotal), lblBg: "#f5e6d6", lblColor: "#0a2d5a", valColor: "#0a2d5a", valFont: '700 19px "IBM Plex Mono", monospace' },
+          { label: `GST (${fmtNum(c.gstPct)}%)`, value: fmtINR(c.gstAmt) },
+          { label: "Total payable", value: fmtINRRound(c.totalPayableRounded), lblBg: "#d7f2c9", valBg: "#d7f2c9", lblColor: "#b91c1c", valColor: "#b91c1c", lblFont: '800 20px "Plus Jakarta Sans", sans-serif', valFont: '700 22px "IBM Plex Mono", monospace' },
+          { label: `Extra deposit (${fmtNum(c.depositPct)}%)`, value: fmtINRRound(c.extraDepositRounded), lblBg: "#f5e6d6", lblColor: "#0a2d5a", valColor: "#0a2d5a", valFont: '700 20px "IBM Plex Mono", monospace' },
+          { label: "Total advance to pay", value: fmtINRRound(c.totalAdvanceRounded), h: 64, lblBg: "#0f6838", valBg: "#137a40", lblColor: "#ffffff", valColor: "#fff699", lblFont: '800 22px "Plus Jakarta Sans", sans-serif', valFont: '700 28px "IBM Plex Mono", monospace' }
+        ], 0.58);
+
+        // Right Column Tables
+        let ry = bodyY;
+        ry += drawTableBlock(ctx, rightX, ry, rightW, [
+          { label: "CC Start date", value: formatDisplayDate(c.sDate), valBg: "#fff699", align: "center" },
+          { label: "CC Start time", value: formatDisplayTime(c.sTime), valBg: "#fff699", align: "center" }
+        ], 0.62);
+
+        ry += 18;
+        ry += drawTableBlock(ctx, rightX, ry, rightW, [
+          { label: "CC End date", value: formatDisplayDate(c.eDate), valBg: "#fff699", align: "center" },
+          { label: "CC End time", value: formatDisplayTime(c.eTime), valBg: "#fff699", align: "center" }
+        ], 0.62);
+
+        ry += 18;
+        ry += drawTableBlock(ctx, rightX, ry, rightW, [
+          { label: "Trip1 KM", value: fmtNum(c.t1), valBg: "#fff699", align: "center" },
+          { label: "Trip2 KM", value: fmtNum(c.t2), valBg: "#fff699", align: "center" },
+          { label: "Trip3 KM", value: fmtNum(c.t3), valBg: "#fff699", align: "center" },
+          { label: "Trip4 KM", value: fmtNum(c.t4), valBg: "#fff699", align: "center" }
+        ], 0.62);
+
+        ry += 18;
+        ry += drawTableBlock(ctx, rightX, ry, rightW, [
+          { label: "Toll Charge", value: fmtNum(c.toll), valBg: "#fff699", align: "center" },
+          { label: "Permit Charge", value: fmtNum(c.permit), valBg: "#fff699", align: "center" },
+          { label: "Extra Psngr Charge", value: fmtNum(c.extraPaxCharge), valBg: "#e3effc", align: "center" },
+          { label: "Other Charge(Border Tax etc.)", value: fmtNum(c.other), valBg: "#fff699", align: "center" }
+        ], 0.62);
+
+        ry += 18;
+        ry += drawTableBlock(ctx, rightX, ry, rightW, [
+          { label: "Ext. Psngr", value: fmtNum(c.extPsngr), valBg: "#fff699", align: "center" },
+          { label: "No. of Buses", value: fmtNum(c.numBuses), valBg: "#fff699", align: "center" }
+        ], 0.62);
+
+        ry += 24;
+        // Made By Box
+        const mbH = 104;
+        const mbGrad = ctx.createLinearGradient(rightX, ry, rightX + rightW, ry + mbH);
+        mbGrad.addColorStop(0, "#f4f8fd");
+        mbGrad.addColorStop(1, "#e7f0fa");
+        ctx.fillStyle = mbGrad;
+        drawRoundedRect(ctx, rightX, ry, rightW, mbH, 10);
+        ctx.fill();
+        ctx.strokeStyle = "#9fc2e6";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#5c7088";
+        ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText("MADE BY", rightX + rightW / 2, ry + 34);
+        ctx.fillStyle = "#0a2d5a";
+        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("DEPO MANAGER SURAT CITY", rightX + rightW / 2, ry + 68, rightW - 24);
+
+        // Calculation Basis Note
+        let noteBoxY = Math.max(ly, ry + mbH) + 22;
+        const noteBoxH = 82;
+        ctx.fillStyle = "#f8fafd";
+        drawRoundedRect(ctx, bodyX, noteBoxY, bodyW, noteBoxH, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#c3d3e4";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0a2d5a";
+        ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(
+          `Basis: ${c.busName} (${c.categoryLabel}) · Min KM: ${c.minKm} · Billable KM: ${fmtNum(c.billableKm)} × ₹${c.kmRate} × ${c.numBuses} bus = ${fmtINR(c.kmCharge)}`,
+          bodyX + 14,
+          noteBoxY + 24,
+          bodyW - 28
+        );
+        ctx.fillStyle = "#334155";
+        ctx.font = '500 13.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(
+          `Time Charge (Assumed — ${c.modeTxt}): ${c.timeLines.map((l) => `${l.label} (${fmtINR(l.amount)})`).join(" + ")} = ${fmtINR(c.timeCharge)}`,
+          bodyX + 14,
+          noteBoxY + 46,
+          bodyW - 28
+        );
+        ctx.fillStyle = "#64748b";
+        ctx.font = 'italic 12.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(
+          `Note: Hourly slab time rule is an assumed method (not officially verified GSRTC circular). Generated: ${new Date().toLocaleString("en-IN")}`,
+          bodyX + 14,
+          noteBoxY + 66,
+          bodyW - 28
+        );
+
+        // Total Hours Footer Bar position
+        const thH = 68;
+        const thY = sy + sh - thH;
+
+        // Surat City GSRTC Bus Photo Banner (fills clean space above Total Hours bar)
+        const imgY = noteBoxY + noteBoxH + 18;
+        const imgH = Math.max(180, thY - imgY - 18);
+
+        ctx.save();
+        drawRoundedRect(ctx, bodyX, imgY, bodyW, imgH, 12);
+        ctx.clip();
+
+        const busImg = $("suratBusImg");
+        if (busImg && busImg.complete && busImg.naturalWidth > 0) {
+          // Cover crop centered at 62% Y
+          const iw = busImg.naturalWidth;
+          const ih = busImg.naturalHeight;
+          const scale = Math.max(bodyW / iw, imgH / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          const dx = bodyX + (bodyW - dw) / 2;
+          const dy = imgY + (imgH - dh) * 0.62;
+          ctx.drawImage(busImg, dx, dy, dw, dh);
+        } else {
+          const g = ctx.createLinearGradient(bodyX, imgY, bodyX + bodyW, imgY + imgH);
+          g.addColorStop(0, "#0a2d5a");
+          g.addColorStop(1, "#1d63b8");
+          ctx.fillStyle = g;
+          ctx.fillRect(bodyX, imgY, bodyW, imgH);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = "center";
+          ctx.fillText("Surat City GSRTC Bus Service", bodyX + bodyW / 2, imgY + imgH / 2);
+        }
+
+        // Scrim & caption
+        const scrim = ctx.createLinearGradient(0, imgY + imgH - 70, 0, imgY + imgH);
+        scrim.addColorStop(0, "rgba(8, 38, 76, 0)");
+        scrim.addColorStop(1, "rgba(8, 38, 76, 0.88)");
+        ctx.fillStyle = scrim;
+        ctx.fillRect(bodyX, imgY + imgH - 70, bodyW, 70);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText("Surat City GSRTC Bus", bodyX + 18, imgY + imgH - 22);
+        ctx.restore();
+
+        ctx.strokeStyle = "#9fc2e6";
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, bodyX, imgY, bodyW, imgH, 12);
+        ctx.stroke();
+
+        // Last Line: Total Hours Bar
+        const thGrad = ctx.createLinearGradient(sx, thY, sx + sw, thY + thH);
+        thGrad.addColorStop(0, "#08264c");
+        thGrad.addColorStop(1, "#10427f");
+        ctx.fillStyle = thGrad;
+        ctx.fillRect(sx, thY, sw, thH);
+        ctx.fillStyle = "#f0b429";
+        ctx.fillRect(sx, thY, sw, 4);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Total Hours", sx + 28, thY + thH / 2 + 1);
+
+        const pillW = 390;
+        const pillH = 44;
+        const pillX = sx + sw - pillW - 26;
+        const pillY = thY + (thH - pillH) / 2 + 2;
+        ctx.fillStyle = "#fff699";
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#f0b429";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#9e0000";
+        ctx.font = '700 22px "IBM Plex Mono", Consolas, monospace';
+        ctx.textAlign = "center";
+        ctx.fillText(c.totalHoursText, pillX + pillW / 2, pillY + pillH / 2 + 1, pillW - 16);
+
+        ctx.restore();
+
+        // Outer sheet border
+        ctx.strokeStyle = "#0a2d5a";
+        ctx.lineWidth = 3;
+        drawRoundedRect(ctx, sx, sy, sw, sh, 16);
+        ctx.stroke();
+
+        return canvas;
+      }
+
+      // Build valid binary PDF 1.4 wrapping a single high-res A4 JPEG image
+      function buildPdfFromJpegBytes(jpegBytes, imgW, imgH) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0]; // obj 0 free
+
+        const pushBytes = (bytes) => {
+          chunks.push(bytes);
+          offset += bytes.length;
+        };
+        const pushStr = (str) => pushBytes(enc.encode(str));
+
+        pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+
+        // Obj 1: Catalog
+        offsets.push(offset);
+        pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+        // Obj 2: Pages
+        offsets.push(offset);
+        pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+        // Obj 3: Page (A4 Portrait = 595.28 x 841.89 pt)
+        offsets.push(offset);
+        pushStr("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n");
+
+        // Obj 4: JPEG Image XObject
+        offsets.push(offset);
+        pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+        pushBytes(jpegBytes);
+        pushStr("\nendstream\nendobj\n");
+
+        // Obj 5: Content stream placing image full A4 page
+        const contentStr = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+        offsets.push(offset);
+        pushStr(`5 0 obj\n<< /Length ${contentStr.length} >>\nstream\n${contentStr}endstream\nendobj\n`);
+
+        // Xref table
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${offsets.length}\n`);
+        pushStr("0000000000 65535 f \n");
+        for (let i = 1; i < offsets.length; i++) {
+          pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+        }
+        pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+        const total = chunks.reduce((s, ch) => s + ch.length, 0);
+        const out = new Uint8Array(total);
+        let pos = 0;
+        for (const ch of chunks) {
+          out.set(ch, pos);
+          pos += ch.length;
+        }
+        return out;
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 400);
+      }
+
+      function getBaseFilename() {
+        const safeBus = getBus().name.replace(/[^a-zA-Z0-9]+/g, "_");
+        const datePart = els.startDate.value || "estimate";
+        return `GSRTC_CC_${safeBus}_${datePart}`;
+      }
+
+      async function downloadA4Pdf() {
+        recalculate(true);
+        showStatus("Generating A4 PDF file...", "info", 0);
+        try {
+          const canvas = await renderA4Canvas();
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+          const base64 = dataUrl.split(",")[1];
+          const binStr = atob(base64);
+          const jpegBytes = new Uint8Array(binStr.length);
+          for (let i = 0; i < binStr.length; i++) {
+            jpegBytes[i] = binStr.charCodeAt(i);
+          }
+          const pdfBytes = buildPdfFromJpegBytes(jpegBytes, canvas.width, canvas.height);
+          const blob = new Blob([pdfBytes], { type: "application/pdf" });
+          triggerDownload(blob, `${getBaseFilename()}.pdf`);
+          showStatus(`A4 PDF downloaded: ${getBaseFilename()}.pdf`, "success", 5000);
+        } catch (err) {
+          showStatus(`PDF error: ${err && err.message ? err.message : "Could not generate PDF."}`, "error", 6000);
+        }
+      }
+
+      async function downloadA4Png() {
+        recalculate(true);
+        showStatus("Generating A4 PNG image...", "info", 0);
+        try {
+          const canvas = await renderA4Canvas();
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              showStatus("Could not generate PNG image.", "error", 5000);
+              return;
+            }
+            triggerDownload(blob, `${getBaseFilename()}.png`);
+            showStatus(`A4 PNG downloaded: ${getBaseFilename()}.png`, "success", 5000);
+          }, "image/png");
+        } catch (err) {
+          showStatus(`PNG error: ${err && err.message ? err.message : "Could not generate PNG."}`, "error", 6000);
+        }
+      }
+
+      function openPrintModal() {
+        els.printModal.classList.add("is-open");
+      }
+
+      function closePrintModal() {
+        els.printModal.classList.remove("is-open");
+      }
+
+      function handlePrint() {
+        recalculate(true);
+        let didOpenPrint = false;
+        const onBeforePrint = () => {
+          didOpenPrint = true;
+        };
+        window.addEventListener("beforeprint", onBeforePrint, { once: true });
+
+        try {
+          window.print();
+        } catch (_err) {
+          // Blocked by sandboxed iframe
+        }
+
+        // If browser/iframe silently blocked window.print(), show working A4 PDF/PNG modal
+        setTimeout(() => {
+          window.removeEventListener("beforeprint", onBeforePrint);
+          if (!didOpenPrint) {
+            openPrintModal();
+            showStatus("Direct print popup is blocked in this preview — use Download A4 PDF or PNG to print.", "info", 6000);
+          }
+        }, 550);
+      }
+
+      /* =========================================================================
+         6. POPULATE DROPDOWN & 9-BUS RATE TABLE
+         ========================================================================= */
+      function populateBuses() {
+        els.busType.innerHTML = "";
+        BUS_RATES.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b.id;
+          opt.textContent = b.name;
+          els.busType.appendChild(opt);
+        });
+      }
+
+      function renderRateTable() {
+        els.rateTableBody.innerHTML = "";
+        BUS_RATES.forEach((b) => {
+          const tr = document.createElement("tr");
+          tr.dataset.busId = b.id;
+          tr.innerHTML = `
+            <td class="bus-col">${b.name}<span class="gu">${b.nameGu}</span></td>
+            <td>${fmtNum(b.minKm)}</td>
+            <td>₹${b.kmRateOrg}</td>
+            <td>₹${b.kmRateInd}</td>
+            <td>₹${b.h0_12Org}</td>
+            <td>₹${b.h12_18Org}</td>
+            <td>₹${b.h18_24Org}</td>
+            <td>₹${b.h0_12Ind}</td>
+            <td>₹${b.h12_18Ind}</td>
+            <td>₹${b.h18_24Ind}</td>
+            <td>${fmtINRRound(b.r24Org)}</td>
+            <td>${fmtINRRound(b.r24Ind)}</td>
+          `;
+          tr.addEventListener("click", () => {
+            els.busType.value = b.id;
+            recalculate(true);
+            showStatus(`${b.name} selected. Rates updated.`, "info", 2800);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          els.rateTableBody.appendChild(tr);
+        });
+        syncSelectedRateRow();
+      }
+
+      function syncSelectedRateRow() {
+        const id = els.busType.value;
+        els.rateTableBody.querySelectorAll("tr").forEach((tr) => {
+          tr.classList.toggle("is-selected", tr.dataset.busId === id);
+        });
+      }
+
+      /* =========================================================================
+         7. BUTTON ACTIONS & BOOT
+         ========================================================================= */
+      function applySample() {
+        els.customerCategory.value = SAMPLE.customerCategory;
+        els.busType.value = SAMPLE.busId;
+        els.startDate.value = SAMPLE.startDate;
+        els.startTime.value = SAMPLE.startTime;
+        els.endDate.value = SAMPLE.endDate;
+        els.endTime.value = SAMPLE.endTime;
+        els.trip1.value = String(SAMPLE.trip1);
+        els.trip2.value = String(SAMPLE.trip2);
+        els.trip3.value = String(SAMPLE.trip3);
+        els.trip4.value = String(SAMPLE.trip4);
+        els.overtimeHours.value = SAMPLE.overtimeHours.toFixed(1);
+        els.concessionType.value = SAMPLE.concessionType;
+        els.concessionCustomPct.value = String(SAMPLE.concessionCustomPct);
+        els.tollCharge.value = String(SAMPLE.tollCharge);
+        els.permitCharge.value = String(SAMPLE.permitCharge);
+        els.otherCharge.value = String(SAMPLE.otherCharge);
+        els.extPsngr.value = String(SAMPLE.extPsngr);
+        els.numBuses.value = String(SAMPLE.numBuses);
+        els.overtimeRate.value = String(SAMPLE.overtimeRate);
+        els.extraPaxRate.value = String(SAMPLE.extraPaxRate);
+        els.gstPct.value = String(SAMPLE.gstPct);
+        els.depositPct.value = String(SAMPLE.depositPct);
+        els.slabMode.value = SAMPLE.slabMode;
+        els.roundingMode.value = SAMPLE.roundingMode;
+        els.otPerBus.value = SAMPLE.otPerBus;
+        els.paxPerBus.value = SAMPLE.paxPerBus;
+        els.otMode.value = SAMPLE.otMode;
+        els.otThresholdHrs.value = String(SAMPLE.otThresholdHrs);
+        recalculate(true);
+      }
+
+      function resetAll() {
+        els.customerCategory.value = "individual";
+        els.busType.value = "express";
+        els.startDate.value = "";
+        els.startTime.value = "";
+        els.endDate.value = "";
+        els.endTime.value = "";
+        els.trip1.value = "0";
+        els.trip2.value = "0";
+        els.trip3.value = "0";
+        els.trip4.value = "0";
+        els.overtimeHours.value = "0.0";
+        els.concessionType.value = "0";
+        els.concessionCustomPct.value = "0";
+        els.tollCharge.value = "0";
+        els.permitCharge.value = "0";
+        els.otherCharge.value = "0";
+        els.extPsngr.value = "0";
+        els.numBuses.value = "1";
+        els.overtimeRate.value = "230";
+        els.extraPaxRate.value = "300";
+        els.gstPct.value = "5";
+        els.depositPct.value = "20";
+        els.slabMode.value = "progressive";
+        els.roundingMode.value = "exact";
+        els.otPerBus.value = "yes";
+        els.paxPerBus.value = "no";
+        els.otMode.value = "auto";
+        els.otThresholdHrs.value = "10";
+        document.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+        recalculate(false);
+        showStatus("All fields reset to blank defaults.", "info", 3000);
+      }
+
+      Object.values(els).forEach((el) => {
+        if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+          el.addEventListener("input", () => recalculate(false));
+          el.addEventListener("change", () => recalculate(false));
+        }
+      });
+
+      $("calculateBtn").addEventListener("click", () => {
+        recalculate(true);
+        showStatus("Calculation updated.", "success", 2400);
+      });
+      $("resetBtn").addEventListener("click", resetAll);
+      $("loadSampleBtn").addEventListener("click", () => {
+        applySample();
+        showStatus("Sample loaded: Express · Individual · 560 km · 19 hrs (OT 9.0 hrs after 10 hrs) · Advance ₹35,772.", "success", 4000);
+      });
+      $("printBtn").addEventListener("click", handlePrint);
+      $("pdfBtn").addEventListener("click", downloadA4Pdf);
+
+      $("closePrintModal").addEventListener("click", closePrintModal);
+      els.printModal.addEventListener("click", (e) => {
+        if (e.target === els.printModal) closePrintModal();
+      });
+      $("modalDownloadPdf").addEventListener("click", () => {
+        closePrintModal();
+        downloadA4Pdf();
+      });
+      $("modalDownloadPng").addEventListener("click", () => {
+        closePrintModal();
+        downloadA4Png();
+      });
+      $("modalRetryPrint").addEventListener("click", () => {
+        closePrintModal();
+        try {
+          window.print();
+        } catch (_e) {}
+      });
+
+      populateBuses();
+      renderRateTable();
+      applySample();
+    </script>
+  </body>
+</html>

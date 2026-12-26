@@ -1,0 +1,6 @@
+{
+  "name": "GSRTC CC Charge Calculator",
+  "description": "Responsive bilingual (Gujarati & English) Casual Contract bus charge calculator for GSRTC with exact 9-bus rate chart, configurable time slabs, GST, deposit, and print/PDF support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
